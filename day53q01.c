@@ -1,0 +1,35 @@
+// Q103: Write a Program to take an array of integers as input, calculate the pivot index of this array. The pivot index is the index where the sum of all the numbers strictly to the left of the index is equal to the sum of all the numbers strictly to the index's right. If the index is on the left edge of the array, then the left sum is 0 because there are no elements to the left. This also applies to the right edge of the array. Print the leftmost pivot index. If no such index exists, print -1.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int main() {
+    char line[2000];
+    int nums[500], n = 0;
+    fgets(line, sizeof(line), stdin);
+
+    char *p = line;
+    while (*p != '\0' && n < 500) {
+        if (isdigit((unsigned char)*p) || (*p == '-' && isdigit((unsigned char)p[1]))) {
+            nums[n++] = (int)strtol(p, &p, 10);
+        } else {
+            p++;
+        }
+    }
+
+    long long total = 0, leftSum = 0;
+    for (int i = 0; i < n; i++) {
+        total += nums[i];
+    }
+    for (int i = 0; i < n; i++) {
+        long long rightSum = total - leftSum - nums[i];
+        if (leftSum == rightSum) {
+            printf("%d\n", i);
+            return 0;
+        }
+        leftSum += nums[i];
+    }
+    printf("-1\n");
+    return 0;
+}
